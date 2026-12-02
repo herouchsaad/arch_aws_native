@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r app/requirements.txt pytest httpx
+      - run: pytest app
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::022071340522:role/github-actions-ecr
+          aws-region: eu-west-1
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - run: |
+          IMAGE=${{ steps.ecr.outputs.registry }}/fastapi-app
+          docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest app
+          docker push $IMAGE --all-tags
