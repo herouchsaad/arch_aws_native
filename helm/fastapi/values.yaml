@@ -1,0 +1,4 @@
+replicaCount: 2
+image:
+  repository: 022071340522.dkr.ecr.eu-west-1.amazonaws.com/fastapi-app
+  tag: v1

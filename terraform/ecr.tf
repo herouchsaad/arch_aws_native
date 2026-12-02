@@ -41,7 +41,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values   = ["repo:herouchsaad@304511497/arch_aws_native@1480667798:ref:refs/heads/main"]
     }
   }
 }
