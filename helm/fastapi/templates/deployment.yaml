@@ -16,10 +16,15 @@ spec:
     metadata:
       labels: { app: fastapi }
     spec:
+      terminationGracePeriodSeconds: 30
       imagePullSecrets:
         - name: ecr-secret
       containers:
         - name: app
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "10"]
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           ports:
             - containerPort: 8000
