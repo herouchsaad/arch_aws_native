@@ -1,0 +1,33 @@
+{
+  "title": "FastAPI platform",
+  "uid": "fastapi-platform",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "type": "timeseries", "title": "Request rate (req/s)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "refId": "A", "legendFormat": "req/s",
+        "expr": "sum(rate(http_requests_total[1m]))" }]
+    },
+    {
+      "type": "timeseries", "title": "Latency p95 (seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "refId": "A", "legendFormat": "p95",
+        "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))" }]
+    },
+    {
+      "type": "timeseries", "title": "Pods available",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "refId": "A", "legendFormat": "pods",
+        "expr": "kube_deployment_status_replicas_available{deployment=\"fastapi\"}" }]
+    },
+    {
+      "type": "timeseries", "title": "CPU per pod (cores)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [{ "refId": "A", "legendFormat": "cpu",
+        "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"default\", pod=~\"fastapi-.*\", container=\"app\"}[1m]))" }]
+    }
+  ]
+}
