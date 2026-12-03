@@ -116,11 +116,11 @@ The Grafana dashboard (`monitoring/fastapi-dashboard.json`) has four panels: req
 
 ![Test 2 terminal](docs/test2_terminal.png)
 ![Test 2 dashboard](docs/test2.png)
-![HPA scale-down after the load stopped](docs/test3.png)
 
 ### Test 3: rolling update
 
 ![Test 3 terminal](docs/test3_terminal.png)
+![Test 3 dashboard: p95 latency stays flat during the rollout](docs/test3.png)
 
 ## Problems I debugged
 
